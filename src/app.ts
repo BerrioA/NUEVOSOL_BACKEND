@@ -2,16 +2,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
+import { corsOptions } from "./config/cors.ts";
 
 const app = express();
-
-// ⚡ Configurar CORS
-const corsOptions = {
-  origin: ["http://localhost:5173"],
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: true,
-};
 
 // Middlewares
 app.use(helmet());
