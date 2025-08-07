@@ -3,18 +3,44 @@
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
-  "scripts": {
-    "dev": "tsx --watch --env-file=.env index.ts"
+  "directories": {
+    "test": "tests"
   },
-  "keywords": [],
+  "scripts": {
+    "dev": "tsx --watch --env-file=.env index.ts",
+    "migrate": "tsx --env-file=.env src/database/run-migrations.ts",
+    "seed": "tsx --env-file=.env src/database/run-seeders.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BerrioA/NUEVOSOL_BACKEND.git"
+  },
+  "keywords": [
+    "nuevo sol",
+    "tours",
+    "reservas",
+    "cuotas",
+    "pagos",
+    "representantes",
+    "backend",
+    "api",
+    "nodejs",
+    "express",
+    "administracion"
+  ],
   "author": "Alejandro Luis Berrio Orozco",
   "license": "ISC",
-  "description": "Servidor Backend para la gestion de registros de usuarios, reservas e informacion de Nuevo Sol.",
+  "bugs": {
+    "url": "https://github.com/BerrioA/NUEVOSOL_BACKEND/issues"
+  },
+  "homepage": "https://github.com/BerrioA/NUEVOSOL_BACKEND#readme",
+  "description": "API REST de Nuevo Sol para la plataforma de gestión de tours. Permite la publicación de tours, inscripción y pago por cuotas, administración de usuarios y analítica de ventas. Incluye lógica para el cálculo de comisiones para representantes.",
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "express": "^5.1.0",
+    "express-validator": "^7.2.1",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "nodemailer": "^7.0.5",
@@ -23,14 +49,18 @@
     "reflect-metadata": "^0.2.2",
     "sequelize": "^6.37.7",
     "sequelize-typescript": "^2.1.6",
+    "umzug": "^3.8.2",
+    "uuid": "^11.1.0",
     "xss": "^1.0.15"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.9",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
-    "@types/node": "^24.1.0",
+    "@types/node": "^24.2.0",
     "@types/validator": "^13.15.2",
+    "sequelize-cli": "^6.6.3",
+    "ts-node": "^10.9.2",
     "tsx": "^4.20.3",
     "typescript": "^5.9.2"
   }

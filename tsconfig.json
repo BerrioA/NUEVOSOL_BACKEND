@@ -38,7 +38,8 @@
     "allowImportingTsExtensions": true,
     "emitDeclarationOnly": true,
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+    "moduleResolution": "NodeNext",
   },
   "include": [
     "src",

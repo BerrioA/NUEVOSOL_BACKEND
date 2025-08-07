@@ -10,7 +10,7 @@ import {
   Unique,
 } from "sequelize-typescript";
 
-@Table
+@Table({ tableName: "Roles" })
 export class Role extends Model {
   @IsUUID(4)
   @PrimaryKey
@@ -20,14 +20,6 @@ export class Role extends Model {
 
   @AllowNull(false)
   @Unique
-  @Column(
-    DataType.ENUM(
-      "Representante",
-      "Cliente",
-      "SuperAdmin",
-      "Admin",
-      "Asistente"
-    )
-  )
+  @Column(DataType.STRING)
   declare role: string;
 }
