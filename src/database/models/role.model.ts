@@ -3,12 +3,14 @@ import {
   Column,
   DataType,
   Default,
+  HasMany,
   IsUUID,
   Model,
   PrimaryKey,
   Table,
   Unique,
 } from "sequelize-typescript";
+import { User } from "./user.model.ts";
 
 @Table({ tableName: "Roles" })
 export class Role extends Model {
@@ -22,4 +24,7 @@ export class Role extends Model {
   @Unique
   @Column(DataType.STRING)
   declare role: string;
+
+  @HasMany(() => User)
+  users!: User[];
 }
