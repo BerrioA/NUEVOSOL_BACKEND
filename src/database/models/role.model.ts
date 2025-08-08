@@ -26,5 +26,5 @@ export class Role extends Model {
   declare role: string;
 
   @HasMany(() => User)
-  users!: User[];
+  declare users: User[];
 }

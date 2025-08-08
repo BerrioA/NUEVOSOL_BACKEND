@@ -5,6 +5,7 @@ import {
   DataType,
   Default,
   ForeignKey,
+  HasMany,
   IsEmail,
   IsUUID,
   Length,
@@ -14,6 +15,7 @@ import {
   Unique,
 } from "sequelize-typescript";
 import { Role } from "./role.model.ts";
+import { Tour } from "./tour.model.ts";
 
 @Table({ tableName: "Users" })
 export class User extends Model {
@@ -26,37 +28,40 @@ export class User extends Model {
   @AllowNull(false)
   @Length({ min: 3, max: 30 })
   @Column(DataType.STRING)
-  name!: string;
+  declare name: string;
 
   @AllowNull(true)
   @Length({ min: 3, max: 30 })
   @Column(DataType.STRING)
-  second_name!: string;
+  declare second_name: string;
 
   @AllowNull(false)
   @Length({ min: 3, max: 30 })
   @Column(DataType.STRING)
-  last_name!: string;
+  declare last_name: string;
 
   @AllowNull(false)
   @Length({ min: 3, max: 30 })
   @Column(DataType.STRING)
-  second_last_name!: string;
+  declare second_last_name: string;
 
   @AllowNull(false)
   @IsEmail
   @Unique
   @Column(DataType.STRING)
-  email!: string;
+  declare email: string;
 
   @AllowNull(false)
   @Column(DataType.STRING)
-  password!: string;
+  declare password: string;
 
   @ForeignKey(() => Role)
   @Column(DataType.UUID)
-  roleId!: string;
+  declare roleId: string;
 
   @BelongsTo(() => Role)
-  role!: Role;
+  declare role: Role;
+
+  @HasMany(() => Tour)
+  declare tours: Tour[];
 }
