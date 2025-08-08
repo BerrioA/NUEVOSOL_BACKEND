@@ -14,8 +14,7 @@ import {
   Table,
   Unique,
 } from "sequelize-typescript";
-import { Role } from "./role.model.ts";
-import { Tour } from "./tour.model.ts";
+import { Role, Tour } from "./index.ts";
 
 @Table({ tableName: "Users" })
 export class User extends Model {
